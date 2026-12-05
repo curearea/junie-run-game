@@ -1,0 +1,67 @@
+/* Animated title screen (see title.js). Sizes are in 2560x1440 stage px. */
+#title-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+#title-layer[hidden] { display: none; }
+
+.title-piece {
+  position: absolute;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  will-change: transform;
+}
+
+.title-button {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.title-button:focus { outline: none; }
+.title-button:focus-visible { outline: 8px dashed #fff3b0; outline-offset: 8px; }
+
+/* Buttons can't be clicked until the intro has finished (a tap skips the intro instead),
+   or while everything exits to the game. */
+#title-layer.intro .title-button,
+#title-layer.buttons-off .title-button { pointer-events: none; }
+
+/* Leaderboard / daily challenge panel */
+.title-panel {
+  position: absolute;
+  left: 640px;
+  top: 200px;
+  width: 1280px;
+  height: 1040px;
+  box-sizing: border-box;
+  padding: 64px 96px;
+  background: #e8a659;
+  border: 16px solid #111;
+  box-shadow: inset 0 0 0 16px #f3c287, 0 24px 0 rgba(0, 0, 0, 0.35);
+  color: #2a1a0a;
+  font: bold 56px "Courier New", ui-monospace, monospace;
+  display: flex;
+  flex-direction: column;
+}
+.title-panel[hidden] { display: none; }
+.title-panel-body { flex: 1; overflow: hidden; }
+.title-panel h2 { margin: 0 0 40px; font-size: 96px; color: #e23b3b; text-shadow: 8px 8px 0 #111; }
+.title-panel ol { list-style: none; margin: 0; padding: 0; }
+.title-panel li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 8px dotted rgba(42, 26, 10, 0.25); }
+.title-panel li.empty, .title-panel .soon { justify-content: center; text-align: center; border: 0; margin-top: 120px; }
+.title-panel-close {
+  align-self: center;
+  margin-top: 32px;
+  padding: 16px 64px;
+  font: inherit;
+  color: #fff;
+  background: #3a8a2a;
+  border: 12px solid #111;
+  cursor: pointer;
+}
+.title-panel-close:hover, .title-panel-close:focus-visible { background: #4caf3a; outline: none; }

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Junie Run</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="title.css?v=3" />
+</head>
+<body>
+  <div id="app">
+    <!-- 2560x1440 stage, scaled to fit the window. stage.js adds the background layers first. -->
+    <div id="stage">
+      <canvas id="game" aria-label="Junie Run game"></canvas>
+      <div id="nameEntry" hidden>
+        <input id="nameInput" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"
+               enterkeyhint="done" placeholder="your name" aria-label="Your name for the leaderboard" />
+      </div>
+      <div id="title-layer" hidden></div>
+      <div id="gameover-layer" hidden></div>
+      <button id="fs-button" type="button" aria-label="Enter fullscreen"></button>
+    </div>
+  </div>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="stage.js?v=3"></script>
+  <script src="game.js?v=3"></script>
+  <script src="title.js?v=3"></script>
+  <script src="gameover.js?v=3"></script>
+</body>
+</html>
