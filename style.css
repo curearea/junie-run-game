@@ -30,6 +30,7 @@ html, body {
   position: absolute;
   overflow: hidden;
 }
+.bg-vignette { transform-origin: 50% 50%; will-change: transform, opacity; }
 .bg-copy {
   position: absolute;
   left: 0;
@@ -49,35 +50,11 @@ html, body {
 /* Hide the mouse pointer while someone is playing. */
 #game.playing { cursor: none; }
 
-/* ---------------------------------------------------------------- name entry (stage px) */
-#nameEntry {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-}
-#nameEntry[hidden] { display: none; }
-
-#nameInput {
-  box-sizing: border-box;
-  padding: 0.2em 0.5em;
-  font: bold 64px "Courier New", ui-monospace, monospace;
-  text-align: center;
-  color: #2f6b2a;
-  background: #fff;
-  border: 10px solid #3a4a2a;
-  border-radius: 24px;
-  outline: none;
-  user-select: text;
-  -webkit-user-select: text;
-}
-#nameInput:focus { border-color: #6fbf4a; box-shadow: 0 0 0 10px rgba(143, 214, 94, 0.45); }
-#nameInput::placeholder { color: #b7c4a6; }
+/* z-index for the stage's layers comes from config.depths (stage.js / game.js). */
 
 /* ---------------------------------------------------------------- fullscreen toggle */
 #fs-button {
   position: absolute;
-  z-index: 20;
   box-sizing: border-box;
   padding: 16px;
   background: #e8a659;
@@ -97,7 +74,6 @@ html, body {
 #gameover-layer {
   position: absolute;
   inset: 0;
-  z-index: 10;
   pointer-events: none;
 }
 #gameover-layer[hidden] { display: none; }
@@ -124,7 +100,19 @@ html, body {
   text-shadow: 8px 8px 0 #111;
 }
 .go-panel p { margin: 8px 0; }
-.go-panel .go-best { color: #5a3a1a; font-size: 52px; }
+.go-panel .go-best, .go-panel .go-coins { color: #5a3a1a; font-size: 52px; }
+
+/* RAINBOW DASH! banner (game.js): pixel-font letters, popped in at the top centre. */
+.dash-banner {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.dash-banner[hidden] { display: none; }
+.dash-banner .px-text { image-rendering: pixelated; }
+
 .go-buttons {
   display: flex;
   flex-direction: column;
@@ -132,6 +120,54 @@ html, body {
   gap: 24px;
   margin-top: 40px;
 }
+
+/* Pixel-font text (pixelfont.js): canvases drawn at whole stage px. */
+.px-text { display: block; image-rendering: pixelated; }
+
+/* Typed name entry. The input's own text is invisible; the pixel-font copy (.go-field-text) is drawn
+   exactly over it. Courier New is 0.6em per character, so 70px = 42px = one pixel-font glyph at 7px. */
+.go-entry, .go-ranks { display: flex; flex-direction: column; align-items: center; margin-top: 24px; }
+.go-entry[hidden], .go-ranks[hidden], .go-msg[hidden], .go-buttons[hidden] { display: none; }
+.go-field { position: relative; margin-top: 24px; }
+.go-input {
+  display: block;
+  box-sizing: content-box;
+  width: 504px;              /* 12 characters x 42px */
+  height: 49px;              /* 7 font pixels x 7 */
+  padding: 24px 28px 24px 32px;
+  margin: 0;
+  border: 12px solid #111;
+  border-radius: 0;
+  background: #fff3d6;
+  box-shadow: inset 0 8px 0 #e0c48e;
+  font: 70px/49px "Courier New", ui-monospace, monospace;
+  letter-spacing: 0;
+  color: transparent;
+  caret-color: #e23b3b;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.go-input::selection { background: rgba(226, 59, 59, 0.3); color: transparent; }
+.go-input:focus { border-color: #e23b3b; }
+.go-field-text { position: absolute; left: 44px; top: 36px; pointer-events: none; }
+.go-msg { margin-top: 16px; }
+.go-entry-buttons { display: flex; gap: 40px; margin-top: 28px; }
+.go-small {
+  padding: 16px 48px;
+  border: 12px solid #111;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.go-ok { background: #3a8a2a; box-shadow: inset 0 0 0 8px #6fbf4a; }
+.go-ok:hover { background: #4caf3a; }
+.go-skip { background: #d98f45; box-shadow: inset 0 0 0 8px #f0b56c; }
+.go-skip:hover { background: #e9a05a; }
+.go-small:focus { outline: none; }
+.go-small:focus-visible { outline: 8px dashed #fff3b0; outline-offset: 4px; }
 
 .go-button {
   padding: 0;

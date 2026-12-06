@@ -1,8 +1,7 @@
 /* Animated title screen (see title.js). Sizes are in 2560x1440 stage px. */
 #title-layer {
   position: absolute;
-  inset: 0;
-  z-index: 5;
+  inset: 0;   /* z-index: config.depths.title (stage.js) */
 }
 #title-layer[hidden] { display: none; }
 
@@ -26,42 +25,102 @@
 .title-button:focus { outline: none; }
 .title-button:focus-visible { outline: 8px dashed #fff3b0; outline-offset: 8px; }
 
+/* Layered title Junie (title-junie.js): only her head and body take clicks. */
+.title-piece.title-layered { overflow: visible; pointer-events: none; }
+.tj-group { position: absolute; inset: 0; pointer-events: none; }
+.tj-part {
+  position: absolute;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  will-change: transform;
+}
+.tj-hit { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#title-layer.intro .tj-hit, #title-layer.buttons-off .tj-hit { pointer-events: auto; }
+
 /* Buttons can't be clicked until the intro has finished (a tap skips the intro instead),
    or while everything exits to the game. */
 #title-layer.intro .title-button,
 #title-layer.buttons-off .title-button { pointer-events: none; }
 
-/* Leaderboard / daily challenge panel */
-.title-panel {
+/* Leaderboard panel (all-time / today): wooden board, pixel-font text (pixelfont.js). */
+.title-board {
   position: absolute;
-  left: 640px;
-  top: 200px;
-  width: 1280px;
-  height: 1040px;
+  left: 50%;
+  top: 120px;
+  width: 1200px;
   box-sizing: border-box;
+  padding: 48px 72px 56px;
+  background: #e8a659;
+  border: 16px solid #111;
+  box-shadow: inset 0 0 0 16px #f3c287, 0 24px 0 rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  will-change: transform;
+}
+.title-board[hidden] { display: none; }
+.tb-content { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.tb-head { display: flex; align-items: center; justify-content: center; gap: 56px; }
+.tb-sub { margin: 16px 0 32px; }
+.tb-rows { list-style: none; margin: 0; padding: 0; width: 100%; }
+.tb-rows li {
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding: 0 32px;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.18);
+}
+.tb-rows li.tb-mine { outline: 8px solid #e23b3b; outline-offset: -8px; }
+.tb-rank { width: 160px; }
+.tb-name { flex: 1; }
+.tb-rows li.tb-empty { justify-content: center; height: 240px; background: none; }
+.tb-arrow, .tb-back, .tc-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.tb-arrow { color: #5a3a1a; }
+.tb-arrow:hover { color: #e23b3b; }
+.tb-arrow svg { width: 48px; height: 84px; display: block; fill: currentColor; }
+.tb-back, .tc-btn {
+  padding: 20px 72px;
+  background: #d98f45;
+  border: 12px solid #111;
+  box-shadow: inset 0 0 0 8px #f0b56c, inset 0 -16px 0 8px #b8732f;
+}
+.tb-back { margin-top: 32px; }
+.tb-back:hover, .tc-btn:hover { background: #e9a05a; }
+.tb-arrow:focus, .tb-back:focus, .tc-btn:focus { outline: none; }
+.tb-arrow:focus-visible, .tb-back:focus-visible, .tc-btn:focus-visible { outline: 8px dashed #fff3b0; outline-offset: 8px; }
+
+/* Booth admin prompt (hold Shift+R): covers everything on the title screen. */
+.title-confirm {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 30, 0.6);
+}
+.title-confirm[hidden] { display: none; }
+.tc-box {
   padding: 64px 96px;
   background: #e8a659;
   border: 16px solid #111;
   box-shadow: inset 0 0 0 16px #f3c287, 0 24px 0 rgba(0, 0, 0, 0.35);
-  color: #2a1a0a;
-  font: bold 56px "Courier New", ui-monospace, monospace;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 56px;
 }
-.title-panel[hidden] { display: none; }
-.title-panel-body { flex: 1; overflow: hidden; }
-.title-panel h2 { margin: 0 0 40px; font-size: 96px; color: #e23b3b; text-shadow: 8px 8px 0 #111; }
-.title-panel ol { list-style: none; margin: 0; padding: 0; }
-.title-panel li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 8px dotted rgba(42, 26, 10, 0.25); }
-.title-panel li.empty, .title-panel .soon { justify-content: center; text-align: center; border: 0; margin-top: 120px; }
-.title-panel-close {
-  align-self: center;
-  margin-top: 32px;
-  padding: 16px 64px;
-  font: inherit;
-  color: #fff;
-  background: #3a8a2a;
-  border: 12px solid #111;
-  cursor: pointer;
-}
-.title-panel-close:hover, .title-panel-close:focus-visible { background: #4caf3a; outline: none; }
+.tc-buttons { display: flex; gap: 64px; }
+.tc-yes { background: #c94a3a; box-shadow: inset 0 0 0 8px #e57a6a, inset 0 -16px 0 8px #9a3326; }
+.tc-yes:hover { background: #d95a4a; }

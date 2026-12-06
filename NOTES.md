@@ -17,16 +17,16 @@ A booth game gets played by strangers, one after another, often with nobody watc
 | Booth problem | What the game does |
 | --- | --- |
 | Nobody knows the game is there | **Attract mode:** the title screen runs a self-playing demo so the screen is always moving. |
-| Players need a reason to stay or come back | **Top-10 leaderboard** where players type their name (up to 12 characters). A real text box also brings up the on-screen keyboard on tablets. |
+| Players need a reason to stay or come back | **Two leaderboards**, ALL-TIME and TODAY (resets at midnight), with a typed name entry (works with phone keyboards) and a filter for offensive names. |
 | A player walks away mid-screen | **Auto-reset:** the game returns to the title screen after 20 s of no input on the game-over screen and 45 s on the name screen. |
 | The next player mashes keys right after a crash | A short **restart cooldown** so a crash doesn't instantly skip the game-over screen. |
 | Event Wi-Fi is unreliable | **No dependencies and no network:** plain HTML, CSS and JavaScript, with sounds generated in code. |
-| Staff need a fresh board each day | **Shift + Delete** clears the leaderboard. |
+| Staff need a fresh board each day | The TODAY board resets by itself at midnight; holding **Shift + R** for 3 s on the title screen asks to clear everything. |
 | Different hardware at events | Keyboard **and** touch controls. The game fills any screen shape without black bars and goes fullscreen on the first start; **F** toggles fullscreen, **M** mutes in a noisy hall. The mouse pointer hides during play. |
 
 ## Gameplay design
 
-- **Crouching has a purpose.** Bees fly at three heights: low bees must be jumped, mid-height bees must be ducked, and high bees are harmless unless you jump into them. That makes the "can crouch as well" note from the sketch an actual decision, and punishes jumping without thinking.
+- **Crouching has a purpose.** Ground traps are jumped, bees are crouched under (hold ↓/S or swipe down); jumping into a bee ends the run. That makes the "can crouch as well" note from the sketch an actual decision, and the spawner never asks for a jump and a crouch at the same moment.
 - **Variable jump height.** Tapping gives a short hop and holding gives a full jump. Holding down in mid-air fast-falls.
 - **Difficulty ramps three ways.** Speed rises every second, gaps between obstacles shrink as the score climbs, and new obstacle types unlock by score (pairs → snails → bees → trios → high bees → a ladybug riding a snail), so the game keeps changing.
 - **Fair gaps.** Even at its tightest, the spacing between obstacles scales with speed, so you can always land and jump again.
